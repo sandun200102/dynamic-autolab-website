@@ -19,6 +19,18 @@ const dist = fileURLToPath(new URL('../client/dist/', import.meta.url));
 const bucket = 'auto-hub-media';
 const app = express();
 app.disable('x-powered-by');
+const frontendOrigins = new Set((process.env.FRONTEND_ORIGINS || '').split(',').map(value => value.trim()).filter(Boolean));
+app.use('/api', (request, response, next) => {
+  const origin = request.get('Origin');
+  response.vary('Origin');
+  if (frontendOrigins.has(origin)) {
+    response.set('Access-Control-Allow-Origin', origin);
+    response.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    response.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    if (request.method === 'OPTIONS') return response.sendStatus(204);
+  }
+  next();
+});
 app.use(express.json({ limit: '128kb' }));
 app.use('/api', (_, response, next) => {
   response.set('Cache-Control', 'no-store');
@@ -48,6 +60,7 @@ async function list(table, publicOnly = false) {
     }
     const page = await query.order('id').range(offset, offset + pageSize - 1);
     if (table === 'vehicle_strip_images' && ['PGRST205', '42P01'].includes(page.error?.code)) return [];
+    if (table === 'customer_reviews' && ['PGRST205', '42P01'].includes(page.error?.code)) return publicOnly ? null : [];
     const batch = result(page);
     rows.push(...batch);
     if (batch.length < pageSize) return rows;
@@ -229,6 +242,7 @@ async function save(request, response) {
   if (id && !before) fail(404, 'Record not found.');
   if (table === 'hero_videos' && !before && !fields.headline && !fields.eyebrow && !fields.description && !fields.video) fail(400, 'Add hero text or select a video.');
   if (table === 'vehicle_strip_images' && !before && !fields.image) fail(400, 'Upload an image for the vehicle strip.');
+  if (table === 'customer_reviews' && !(Object.hasOwn(fields, 'text') ? fields.text : before?.text)) fail(400, 'Enter the review text.');
   if (config.required && !(fields[config.required] ?? before?.[config.required])) fail(400, 'Complete the required field.');
   if (config.text?.includes('slug')) {
     if (fields.slug && fields.slug !== before?.slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(fields.slug)) fail(400, 'Use lowercase letters, numbers and hyphens in the URL slug.');
@@ -240,7 +254,9 @@ async function save(request, response) {
   }
   fields.updated_at = new Date().toISOString();
   const query = id ? db.from(table).update(fields).eq('id', recordId(id)) : db.from(table).insert(fields);
-  response.status(id ? 200 : 201).json(result(await query.select().single()));
+  const saved = await query.select().single();
+  if (table === 'customer_reviews' && ['PGRST205', '42P01'].includes(saved.error?.code)) fail(503, 'Run supabase/06-customer-reviews.sql to enable Customer Reviews.');
+  response.status(id ? 200 : 201).json(result(saved));
 }
 
 app.put('/api/admin/site-settings', async (request, response) => {

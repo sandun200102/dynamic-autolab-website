@@ -231,9 +231,10 @@ function readReviews() {
   }
 }
 
-const reviews = readReviews();
+const legacyReviews = readReviews();
 
-export function Reviews() {
+export function Reviews({ entries }) {
+  const reviews = entries ?? legacyReviews;
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [hovered, setHovered] = useState(false);

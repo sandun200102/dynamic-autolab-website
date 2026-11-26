@@ -358,6 +358,7 @@ function AutoHub() {
   useWorkshopMotion(Boolean(data));
   if (error) return <Layout><div className="container section-pad"><p role="alert">{error}</p><a href={window.location.href}>Try again</a></div></Layout>;
   if (!data) return <Layout><p className="container section-pad" role="status">Loading Auto Hub…</p></Layout>;
+  const reviews = data.customer_reviews?.slice().sort(sortOrder);
   const services = data.services.filter(row => row.is_active).sort(sortOrder);
   const projects = [...data.projects].sort(sortOrder);
   const videos = data.hero_videos.filter(row => row.is_active).sort(sortOrder);
@@ -374,12 +375,12 @@ function AutoHub() {
     <ServiceCards services={services.slice(0, 6)} preview />
     <Gallery projects={projects.filter(project => project.is_featured).slice(0, 2)} categories={data.categories} preview />
     <Technical /><WhatWeDo /><WorkshopStory videos={videos.filter(row => row.video)} /><Vision />
-    <ContactBanner /><Faq /><Booking services={services} preview /><Reviews /><Guides preview />
+    <ContactBanner /><Faq /><Booking services={services} preview /><Reviews entries={reviews} /><Guides preview />
   </>;
   else if (path === '/about') content = <><Metadata title="About Auto Hub | Vehicle Service Station" /><Title title="About Auto Hub" /><AboutSection full serviceCount={services.length} /><Highlights {...stats} /><Timeline /><WorkshopTeam /><Technical /><Values /><Vision /><WorkshopStory videos={videos.filter(row => row.video)} /><WhatWeDo /><Faq /><ContactBanner /></>;
-  else if (path === '/services') content = <><Metadata title="Vehicle Services | Auto Hub" /><Title title="Vehicle Services" intro="Routine maintenance, fault diagnosis and repairs." /><ServiceCards services={services} /><WorkshopStory videos={videos.filter(row => row.video)} /><WhatWeDo /><Reviews /><Faq /></>;
+  else if (path === '/services') content = <><Metadata title="Vehicle Services | Auto Hub" /><Title title="Vehicle Services" intro="Routine maintenance, fault diagnosis and repairs." /><ServiceCards services={services} /><WorkshopStory videos={videos.filter(row => row.video)} /><WhatWeDo /><Reviews entries={reviews} /><Faq /></>;
   else if (['/gallery', '/image-gallery', '/projects'].includes(path)) content = <><Metadata title="Workshop Gallery | Auto Hub" /><Title title="Workshop Gallery" intro="Explore servicing, diagnostics and workshop equipment." /><Gallery projects={projects} categories={data.categories} /></>;
-  else if (path === '/contact') content = <><Metadata title="Book a Service | Auto Hub" /><Title title="Book a Service" intro="Request a workshop appointment for your vehicle." /><Booking services={services} /><Reviews /></>;
+  else if (path === '/contact') content = <><Metadata title="Book a Service | Auto Hub" /><Title title="Book a Service" intro="Request a workshop appointment for your vehicle." /><Booking services={services} /><Reviews entries={reviews} /></>;
   else if (path === '/faqs') content = <><Metadata title="FAQs | Auto Hub" /><Title title="Frequently Asked Questions" /><Faq /><ContactBanner /></>;
   else if (path === '/blog') content = <><Metadata title="Vehicle Care Guides | Auto Hub" /><Title title="Vehicle Care Guides" /><Guides /></>;
   else if (article) content = <><Metadata title={article.title + ' | Auto Hub'} description={article.summary} image={article.image} />
@@ -389,7 +390,7 @@ function AutoHub() {
   else if (path === '/video-gallery') content = <><Metadata title="Workshop Tour | Auto Hub" /><Title title="Workshop Tour" /><WorkshopStory videos={videos.filter(row => row.video)} /></>;
   else if (path === '/pricing') content = <><Metadata title="Service Estimates | Auto Hub" /><Title title="Service Estimates" /><Pricing /><ContactBanner /></>;
   else if (['/team', '/team/details'].includes(path)) content = <><Metadata title="Workshop Team | Auto Hub" /><Title title="Workshop Team" /><WorkshopTeam /></>;
-  else if (path === '/testimonials') content = <><Metadata title="Customer Reviews | Auto Hub" /><Title title="Customer Reviews" /><Reviews /></>;
+  else if (path === '/testimonials') content = <><Metadata title="Customer Reviews | Auto Hub" /><Title title="Customer Reviews" /><Reviews entries={reviews} /></>;
   else if (service) content = <ServiceDetail service={service} services={services} />;
   else if (entry) content = <GalleryDetail project={entry} data={data} />;
   else content = <><title>Page not found | Auto Hub</title><div className="container section-pad"><h1>Page not found</h1><a href="/">Back to Home</a></div></>;

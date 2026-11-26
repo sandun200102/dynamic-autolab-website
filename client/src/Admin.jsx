@@ -14,6 +14,7 @@ const groups = [
     { key: 'projects', icon: '▧', description: 'Upload workshop photos and videos for the gallery.' },
     { key: 'categories', icon: '▤', description: 'Organize gallery items into categories.' },
     { key: 'vehicle_strip_images', icon: '▧', description: 'Upload and arrange images for the scrolling vehicle strip.' },
+    { key: 'customer_reviews', icon: '★', description: 'Add, edit and publish customer reviews.' },
     { key: 'hero_videos', icon: '▶', description: 'Edit homepage hero text and background videos.' },
   ] },
   { name: 'Administration', modules: [
@@ -23,8 +24,8 @@ const groups = [
 const sections = groups.flatMap(group => group.modules);
 const sectionLabel = key => resources[key]?.label ?? (key === 'site_settings' ? siteSettings.label : 'Appointment Bookings');
 const sectionPath = table => '/admin/' + table.replaceAll('_', '-');
-const label = field => field === 'is_featured' ? 'Show on home page' : field.replaceAll('_', ' ').replace(/^./, letter => letter.toUpperCase());
-const longText = ['description', 'short_description', 'intro', 'card_text'];
+const label = field => field === 'text' ? 'Review text' : field === 'is_featured' ? 'Show on home page' : field.replaceAll('_', ' ').replace(/^./, letter => letter.toUpperCase());
+const longText = ['description', 'short_description', 'intro', 'card_text', 'text'];
 const template = { is_active: true, is_featured: false, status: 'ongoing', sort_order: 0 };
 const emptyForm = { id: null };
 
@@ -63,7 +64,7 @@ function Login() {
 
 function Field({ field, record, config, categories }) {
   const value = record[field] ?? template[field] ?? '';
-  const required = config.required === field;
+  const required = config.required === field || (config.label === 'Customer Reviews' && field === 'text');
   let control;
   if (config.flags?.includes(field)) {
     return <label className="form-check"><input type="checkbox" name={field} defaultChecked={Boolean(value)}

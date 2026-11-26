@@ -24,6 +24,11 @@ export const resources = {
     text: ['title'], textLimits: { title: 100 },
     numbers: ['sort_order'], flags: ['is_active'], media: { image: 'image' },
   },
+  customer_reviews: {
+    label: 'Customer Reviews', required: 'name',
+    text: ['name', 'text'], textLimits: { name: 100, text: 2000 },
+    numbers: ['sort_order'], flags: ['is_active'],
+  },
   project_images: {
     label: 'Project Images', required: 'image',
     numbers: ['project_id', 'sort_order'], media: { image: 'image' },

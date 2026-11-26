@@ -77,3 +77,14 @@ Run `supabase/05-vehicle-strip.sql` in Supabase. Under **Website Content → Veh
 Run `server/sql/pos-booking-options.sql` once in the POS Neon database after the POS database is initialized. It adds the POS's built-in vehicle catalogue and jobs to its existing options table without replacing custom options. The website reads this public-facing catalogue through its server using the existing `POS_BOOKINGS_DATABASE_URL`. To add options, use **POS → Registration Options**. If a separate website database role is used, grant it SELECT on `public.vehicle_registration_options`.
 
 The public Services page and homepage service cards use the same POS Neon Initial Job catalogue as the booking dropdown. Website Admin service records can supply images and copy for matching service names. Add new services under POS Registration Options → Initial job.
+
+## Manage customer reviews
+
+Run `supabase/06-customer-reviews.sql` in the website Supabase SQL Editor. Open **Website Admin → Website Content → Customer Reviews** to add, edit, publish or hide reviews and set their sort order. Published reviews appear on the public website after refresh. Once the table is installed, re-add any reviews previously configured through `VITE_STATION_REVIEWS` to manage them here.
+
+## Vercel frontend and Render API
+
+- Keep Vercel Root Directory at the repository root containing `vercel.json`, `client`, and `shared`. The config installs and builds the frontend and supports direct links such as `/admin`.
+- Set `VITE_API_BASE_URL` in Vercel to the deployed API origin, for example `https://your-api.onrender.com`. Leave off `/api`. Redeploy the frontend after saving it.
+- Set `FRONTEND_ORIGINS` on Render to the exact Vercel origin, for example `https://your-site.vercel.app`. Use a comma-separated list if needed and leave off trailing slashes. Redeploy the backend. Keep all database credentials on Render.
+- Before testing Vercel, open the Render URL with `/api/site` and verify it returns JSON.
