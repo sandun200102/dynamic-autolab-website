@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { PublicSettings } from './public-settings.js';
 
 export default function Metadata({ title, description, keywords, image = '/media/hero.webp', schema }) {
-  const name = useContext(PublicSettings)?.business_name || 'Auto Hub';
+  const name = useContext(PublicSettings)?.business_name || 'DYNAMIC AUTOLAB';
   const pageTitle = title.replaceAll('Auto Hub', name);
   const canonical = new URL(location.pathname, location.origin).href;
   const summary = (description || 'Vehicle servicing, diagnostics and repairs at Auto Hub.').replaceAll('Auto Hub', name).slice(0, 155);
