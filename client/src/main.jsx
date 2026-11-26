@@ -1,3 +1,5 @@
+import { useLiveData } from './useLiveData.js';
+import publicPreview from '../../server/seed.json';
 import { useContext, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import Admin from './Admin.jsx';
@@ -277,11 +279,7 @@ function Booking({ services, preview = false }) {
   const [vehicleType, setVehicleType] = useState('');
   const [brand, setBrand] = useState('');
   const [model, setModel] = useState('');
-  const [options, setOptions] = useState(null);
-  const [optionsError, setOptionsError] = useState('');
-  useEffect(() => {
-    api('/booking-options').then(setOptions).catch(() => setOptionsError('Booking options are unavailable. Please contact the workshop.'));
-  }, []);
+  const { data: options, connection: bookingConnection } = useLiveData('/booking-options', null);
   const brands = options?.vehicles[vehicleType] || {};
   const models = brands[brand] || [];
   const typeLabels = { car: 'Car', bike: 'Bike', van: 'Van', 'three-wheeler': 'Three-wheeler' };
@@ -319,10 +317,10 @@ function Booking({ services, preview = false }) {
       <div className="col-lg-7" data-reveal>
         <form className="booking-form" onSubmit={send}>
           <h3>Request a Service</h3>
-          {optionsError && <p className="form-error" role="alert">{optionsError}</p>}
-          {!options && !optionsError && <p role="status">Loading booking options…</p>}
+          {bookingConnection === 'unavailable' && <p className="form-error" role="status">Online booking is temporarily unavailable. We’ll reconnect automatically. You can contact the workshop to book.</p>}
+          {!options && bookingConnection === 'connecting' && <p role="status">Loading booking options…</p>}
           {options && !options.services.length && <p role="status">No booking services are available yet.</p>}
-          <fieldset className="row g-3" disabled={pending || !options?.services.length}>
+          <fieldset className="row g-3" disabled={pending || bookingConnection !== 'connected' || !options?.services.length}>
             <label className="col-sm-6">Customer Name<input className="form-control" name="customer_name" autoComplete="name" required maxLength={160} /></label>
             <label className="col-sm-6">Vehicle Number<input className="form-control" name="vehicle_number" autoCapitalize="characters" placeholder="e.g. CAB-1234" required maxLength={24} /></label>
             <label className="col-sm-6">Mobile Number<input className="form-control" type="tel" name="phone" autoComplete="tel" placeholder="e.g. 0771234567" required maxLength={24} /></label>
@@ -352,12 +350,8 @@ function Booking({ services, preview = false }) {
 }
 
 function AutoHub() {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState('');
-  useEffect(() => { api('/site').then(setData).catch(failure => setError(failure.message)); }, []);
-  useWorkshopMotion(Boolean(data));
-  if (error) return <Layout><div className="container section-pad"><p role="alert">{error}</p><a href={window.location.href}>Try again</a></div></Layout>;
-  if (!data) return <Layout><p className="container section-pad" role="status">Loading Auto Hub…</p></Layout>;
+  const { data, connection } = useLiveData('/site', publicPreview, 'auto-hub-public-site-v1');
+  useWorkshopMotion(data);
   const reviews = data.customer_reviews?.slice().sort(sortOrder);
   const services = data.services.filter(row => row.is_active).sort(sortOrder);
   const projects = [...data.projects].sort(sortOrder);
@@ -393,8 +387,11 @@ function AutoHub() {
   else if (path === '/testimonials') content = <><Metadata title="Customer Reviews | Auto Hub" /><Title title="Customer Reviews" /><Reviews entries={reviews} /></>;
   else if (service) content = <ServiceDetail service={service} services={services} />;
   else if (entry) content = <GalleryDetail project={entry} data={data} />;
+  else if (connection !== 'connected' && (path.startsWith('/services/') || path.startsWith('/gallery/'))) {
+    content = <div className="container section-pad"><h1>Details temporarily unavailable</h1><p>We’re reconnecting to load this page.</p><a href={path.startsWith('/services/') ? '/services' : '/gallery'}>Browse the list</a></div>;
+  }
   else content = <><title>Page not found | Auto Hub</title><div className="container section-pad"><h1>Page not found</h1><a href="/">Back to Home</a></div></>;
-  return <PublicSettings.Provider value={data.site_settings}><Layout>{content}</Layout></PublicSettings.Provider>;
+  return <PublicSettings.Provider value={data.site_settings}><Layout>{connection === 'unavailable' && <p className="site-connection-notice" role="status">Live updates are temporarily unavailable. You can still browse the site while we reconnect.</p>}{content}</Layout></PublicSettings.Provider>;
 }
 
 const admin = path === '/login' || path === '/admin' || path.startsWith('/admin/');

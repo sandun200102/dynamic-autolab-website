@@ -3,9 +3,9 @@ import { PublicSettings } from './public-settings.js';
 
 export default function Metadata({ title, description, keywords, image = '/media/hero.webp', schema }) {
   const name = useContext(PublicSettings)?.business_name || 'DYNAMIC AUTOLAB';
-  const pageTitle = title.replaceAll('Auto Hub', name);
+  const pageTitle = title.replaceAll('DYNAMIC AUTOLAB', name);
   const canonical = new URL(location.pathname, location.origin).href;
-  const summary = (description || 'Vehicle servicing, diagnostics and repairs at Auto Hub.').replaceAll('Auto Hub', name).slice(0, 155);
+  const summary = (description || 'Vehicle servicing, diagnostics and repairs at DYNAMIC AUTOLAB.').replaceAll('DYNAMIC AUTOLAB', name).slice(0, 155);
   return <>
     <title>{pageTitle}</title>
     <meta name="description" content={summary} />

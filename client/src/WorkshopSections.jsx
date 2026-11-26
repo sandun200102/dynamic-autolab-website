@@ -22,7 +22,10 @@ export function useWorkshopMotion(enabled) {
       }
     }, { rootMargin: '0px 0px -28px 0px' });
     for (const element of elements) {
-      if (element.getBoundingClientRect().top < innerHeight - 28) continue;
+      if (element.getBoundingClientRect().top < innerHeight - 28) {
+        element.classList.remove('reveal-ready');
+        continue;
+      }
       element.classList.add('reveal-ready');
       observer.observe(element);
     }

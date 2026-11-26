@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
   return {
     root,
     plugins: [react()],
-    server: { proxy, fs: { allow: [root, shared] } },
+    server: { proxy, fs: { allow: [root, shared, fileURLToPath(new URL('../server/seed.json', import.meta.url))] } },
     preview: { proxy },
   };
 });
