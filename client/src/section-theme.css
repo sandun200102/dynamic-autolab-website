@@ -1,0 +1,96 @@
+.auto-site {
+  --accent: #59e9e2;
+  --surface: #e8f1f8;
+  --section-navy: #022943;
+  --milestone-gold: var(--gold);
+  --light-copy: #dbe8f2;
+}
+.site-footer { background: #183454; }
+.workshop-about {
+  background: radial-gradient(circle at 10% 20%, #0d2238 0%, #071524 100%);
+}
+.workshop-stats {
+  position: relative;
+  background: radial-gradient(circle at 86% 0%, #f5a62326, transparent 37%),
+    linear-gradient(135deg, #091726 0%, #10283f 50%, #173b5c 100%);
+}
+.workshop-stat-grid strong { color: var(--milestone-gold); }
+#values, .gallery-section, .booking-section, .workshop-guides { background: #fff; }
+.workshop-timeline { background: #091724; }
+.workshop-split { background: #071523; }
+.workshop-split .row { background: linear-gradient(135deg, #0e2238 0%, #122b46 100%); border-radius: 20px; margin-inline: 0; padding: 0 12px 24px; }
+.workshop-about, .workshop-timeline, .workshop-split, #what-we-do, #vision-mission, .workshop-faq { color: #fff; }
+.workshop-about .section-copy, .workshop-split .section-copy, .workshop-steps p { color: var(--light-copy); }
+.workshop-about .eyebrow, .workshop-timeline .eyebrow, .workshop-split .eyebrow { color: var(--milestone-gold); }
+.workshop-about .check-list li::before, .workshop-split .check-list li::before { color: var(--accent); }
+.workshop-steps li > span { background: #ffc65b; }
+.workshop-steps li:not(:last-child)::before { border-color: #ffc65b73; }
+
+.services-section { background: linear-gradient(to right, #ffffff 0%, #022943 100%); }
+.services-section .section-heading h2 { color: #05243b; }
+.services-section .section-heading .eyebrow { color: var(--gold-on-light); }
+#what-we-do { background: linear-gradient(125deg, #022943 40%, #ffffff); }
+#vision-mission { background: linear-gradient(to right, #022943 40%, #ffffff); }
+#what-we-do .workshop-card { background: var(--surface); color: #05243b; }
+#vision-mission .workshop-card { background: #061a2cde; color: #fff; border-color: #ffffff30; }
+#vision-mission .workshop-card p { color: var(--light-copy); }
+#what-we-do .eyebrow, #vision-mission .eyebrow, .workshop-faq .eyebrow { color: var(--gold); }
+.workshop-faq { background: linear-gradient(to right, #0a2540, 70%, #ffffff); }
+.workshop-questions { color: #0d1b29; }
+.booking-form { background: var(--surface); }
+.workshop-cta {
+  background: linear-gradient(90deg, #0d0d0de8, #0d0d0d83), var(--banner) center / cover;
+}
+.workshop-heading, .section-heading > div {
+  width: fit-content;
+  max-width: 100%;
+}
+:is(#what-we-do, #vision-mission, .workshop-faq) .workshop-heading {
+  background: #0a2540df;
+  padding: 12px 17px;
+  border-radius: 9px;
+}
+.services-section .section-heading > div {
+  background: #fffffff0;
+  padding: 12px 17px;
+  border-radius: 9px;
+}
+.workshop-image-reveal { overflow: hidden; border-radius: 13px; }
+.workshop-image-reveal img { transform: scale(1); }
+.reveal-ready[data-reveal="left"] { transform: translateX(-20px); }
+.reveal-ready[data-reveal="right"] { transform: translateX(20px); }
+.reveal-ready.revealed, .reveal-ready:focus-within { transform: none; }
+.workshop-about, .workshop-split { overflow: clip; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .auto-site { scroll-behavior: smooth; }
+  .reveal-ready.revealed .display-heading {
+    animation: workshop-heading-in .66s var(--delay, 0ms) both;
+  }
+  .reveal-ready.revealed .workshop-image-reveal img {
+    animation: workshop-photo-in .85s var(--delay, 0ms) both;
+  }
+  .workshop-steps li.reveal-ready:not(:last-child)::before {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform .6s ease var(--delay, 0ms);
+  }
+  .workshop-steps li.revealed:not(:last-child)::before { transform: scaleY(1); }
+  .workshop-card { transition: transform .3s ease, box-shadow .3s ease; }
+  .workshop-card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px #03152422; }
+  .workshop-cta { background-attachment: scroll; }
+}
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .workshop-cta { background-attachment: fixed; }
+}
+@keyframes workshop-heading-in {
+  from { clip-path: inset(0 0 100%); transform: translateY(9px); }
+  to { clip-path: inset(0); transform: none; }
+}
+@keyframes workshop-photo-in {
+  from { transform: scale(1.13); clip-path: inset(0 100% 0 0); }
+  to { transform: scale(1); clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready[data-reveal] { transform: none; }
+}

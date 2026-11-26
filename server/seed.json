@@ -1,0 +1,109 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "Workshop",
+      "slug": "workshop"
+    },
+    {
+      "id": 2,
+      "name": "Diagnostics",
+      "slug": "diagnostics"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "category_id": 1,
+      "title": "Vehicle Service Bay",
+      "slug": "vehicle-service-bay",
+      "cover_image": "/media/workshop.webp",
+      "short_description": "Illustration of a lift-equipped vehicle service bay.",
+      "description": "A vehicle lift gives technicians access to inspect the underside, brakes and suspension.",
+      "is_featured": true,
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "category_id": 2,
+      "title": "Engine Inspection",
+      "slug": "engine-inspection",
+      "cover_image": "/media/services.webp",
+      "short_description": "Illustration of an engine inspection with a diagnostic tool.",
+      "description": "A scan tool can help identify fault codes and guide hands-on checks during diagnosis.",
+      "is_featured": true,
+      "sort_order": 2
+    }
+  ],
+  "project_images": [],
+  "project_videos": [],
+  "hero_videos": [],
+  "services": [
+    {
+      "id": 1,
+      "number": "01",
+      "title": "Full Vehicle Service",
+      "slug": "full-vehicle-service",
+      "card_text": "Scheduled maintenance based on your vehicle’s condition and service interval.",
+      "intro": "Checks can include engine oil and filters, fluid levels, belts, tyres, lights and a visual inspection. Share your mileage and recent service history when booking.",
+      "image": "/media/workshop.webp",
+      "is_active": true,
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "number": "02",
+      "title": "Oil & Filter Change",
+      "slug": "oil-filter-change",
+      "card_text": "Replace engine oil and the oil filter using the appropriate specification for your vehicle.",
+      "intro": "Tell us your make, model and mileage so the workshop can check the required grade and filter type before the visit.",
+      "image": "/media/services.webp",
+      "is_active": true,
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "number": "03",
+      "title": "Engine Diagnostics",
+      "slug": "engine-diagnostics",
+      "card_text": "Investigate warning lights, rough running, starting issues and unusual engine behaviour.",
+      "intro": "The workshop can read fault codes and carry out follow-up checks. Share the warning light, symptoms and when the fault occurs.",
+      "image": "/media/services.webp",
+      "is_active": true,
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "number": "04",
+      "title": "Brake & Suspension Checks",
+      "slug": "brake-suspension",
+      "card_text": "Check brake wear, suspension noise and handling concerns.",
+      "intro": "Describe any noises, vibration or changes in handling. The workshop can inspect components and discuss what needs attention.",
+      "image": "/media/workshop.webp",
+      "is_active": true,
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "number": "05",
+      "title": "Tyres & Wheel Checks",
+      "slug": "tyres-wheels",
+      "card_text": "Inspect tyre condition, tread wear and tyre pressure.",
+      "intro": "Tell us if you notice uneven wear, pulling or vibration. The workshop can inspect your tyres and recommend suitable next steps.",
+      "image": "/media/hero.webp",
+      "is_active": true,
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "number": "06",
+      "title": "Battery & Electrical Checks",
+      "slug": "battery-electrical",
+      "card_text": "Check battery health, charging and common vehicle electrical faults.",
+      "intro": "Mention whether the problem occurs when starting, while driving or with a particular electrical accessory.",
+      "image": "/media/services.webp",
+      "is_active": true,
+      "sort_order": 6
+    }
+  ]
+}
