@@ -4,7 +4,7 @@ import { useContext, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import Admin from './Admin.jsx';
 import Metadata from './Metadata.jsx';
-import { legacyContact, PublicSettings } from './public-settings.js';
+import { businessName, legacyContact, PublicSettings } from './public-settings.js';
 import { api, vehicleTypes } from './helpers.js';
 import { articles, ContactBanner, Faq, Guides, Highlights, Pricing, Reviews, Technical, Timeline, Values, Vision,
   WorkshopStory, WorkshopTeam, WhatWeDo, useWorkshopMotion } from './WorkshopSections.jsx';
@@ -26,7 +26,7 @@ const sortOrder = (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.id - 
 
 function Brand() {
   const settings = useContext(PublicSettings);
-  const name = settings?.business_name || 'Auto Hub';
+  const name = businessName(settings);
   return <a className="site-brand" href="/" aria-label={name + " home"}>
     <img src={settings?.logo || "/media/auto-hub.svg"} width="48" height="48" alt="" />
     <span><strong>{name}</strong><small>{settings?.tagline || "Vehicle Service Station"}</small></span>
@@ -103,7 +103,7 @@ function Layout({ children }) {
           </section>
         </div>
         <div className="site-copyright">
-          <span>© {new Date().getFullYear()} {settings?.business_name || 'Auto Hub'}. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {businessName(settings)}. All rights reserved.</span>
           <span className="site-footer-credit">Design and Developed by <strong>Aurevix Solutions</strong></span>
         </div>
       </div>
@@ -171,7 +171,7 @@ const aboutFeatures = [
 ];
 
 function AboutSection({ full = false, serviceCount }) {
-  return <section className="section-pad workshop-about" aria-label="About Auto Hub">
+  return <section className="section-pad workshop-about" aria-label="About DYNAMIC AUTOLAB">
     <div className="container about-showcase">
       <div className="about-showcase-media" data-reveal="left">
         <div className="workshop-image-reveal"><img className="about-photo" src={workshopImage} alt="Technicians inspecting a vehicle on a workshop lift" loading="lazy" /></div>
@@ -179,9 +179,9 @@ function AboutSection({ full = false, serviceCount }) {
         <div className="about-vehicle-badge"><strong>{vehicleTypes.length}</strong><span>Vehicle types<br />we service</span></div>
       </div>
       <div className="about-showcase-copy" data-reveal="right">
-        <div className="eyebrow about-kicker">Auto Hub · Vehicle Service Station</div>
+        <div className="eyebrow about-kicker">DYNAMIC AUTOLAB · Vehicle Service Station</div>
         <h2 className="display-heading">Vehicle care from inspection to handover.</h2>
-        <p className="section-copy">Auto Hub services cars, SUVs, vans, motorbikes and three-wheelers. Bring your vehicle in for routine maintenance or tell us what you’ve noticed so we can check the right systems.</p>
+        <p className="section-copy">DYNAMIC AUTOLAB services cars, SUVs, vans, motorbikes and three-wheelers. Bring your vehicle in for routine maintenance or tell us what you’ve noticed so we can check the right systems.</p>
         <p className="section-copy about-detail">We start with your vehicle’s condition and service history, discuss the findings with you, and explain the work and any follow-up checks at handover.</p>
         <div className="about-features">
           {aboutFeatures.map(([icon, title, detail]) => <article className="about-feature" key={title}>
@@ -219,7 +219,7 @@ function ServiceCards({ services, preview = false }) {
 function ServiceDetail({ service, services }) {
   const paragraphs = (service.intro || '').split(/\r?\n/).map(value => value.trim()).filter(Boolean);
   return <>
-    <Metadata title={service.title + ' | Auto Hub'} description={service.meta_description || service.card_text} image={service.image || serviceImage} />
+    <Metadata title={service.title + ' | DYNAMIC AUTOLAB'} description={service.meta_description || service.card_text} image={service.image || serviceImage} />
     <Title title={service.title} intro={service.card_text} />
     <section className="section-pad"><div className="container"><div className="row gx-4 gy-5 align-items-center">
       <div className="col-lg-6" data-reveal><img className="about-photo" src={service.hero_image || service.image || serviceImage} alt={service.title + ' workshop illustration'} /></div>
@@ -261,7 +261,7 @@ function GalleryDetail({ project, data }) {
   const images = data.project_images.filter(row => row.project_id === project.id).sort(sortOrder);
   const videos = data.project_videos.filter(row => row.project_id === project.id).sort(sortOrder);
   return <>
-    <Metadata title={project.title + ' | Auto Hub Gallery'} description={project.short_description || project.description} image={project.cover_image || workshopImage} />
+    <Metadata title={project.title + ' | DYNAMIC AUTOLAB Gallery'} description={project.short_description || project.description} image={project.cover_image || workshopImage} />
     <Title title={project.title} intro={project.short_description} />
     <section className="section-pad"><div className="container">
       <img className="about-photo gallery-cover" src={project.cover_image || workshopImage} alt={project.title} />
@@ -362,7 +362,7 @@ function AutoHub() {
   const stats = { vehicles: vehicleTypes.length, services: services.length, gallery: projects.length };
   let content;
   if (path === '/') content = <>
-    <Metadata title="Auto Hub | Vehicle Service Station" description="Book routine servicing, vehicle diagnostics and repairs at Auto Hub." />
+    <Metadata title="DYNAMIC AUTOLAB | Vehicle Service Station" description="Book routine servicing, vehicle diagnostics and repairs at DYNAMIC AUTOLAB." />
     <Hero videos={videos} />
     <VehicleStrip images={[...(data.vehicle_strip_images || [])].sort(sortOrder)} />
     <AboutSection serviceCount={services.length} /><Highlights {...stats} /><Values /><Timeline />
@@ -371,26 +371,26 @@ function AutoHub() {
     <Technical /><WhatWeDo /><WorkshopStory videos={videos.filter(row => row.video)} /><Vision />
     <ContactBanner /><Faq /><Booking services={services} preview /><Reviews entries={reviews} /><Guides preview />
   </>;
-  else if (path === '/about') content = <><Metadata title="About Auto Hub | Vehicle Service Station" /><Title title="About Auto Hub" /><AboutSection full serviceCount={services.length} /><Highlights {...stats} /><Timeline /><WorkshopTeam /><Technical /><Values /><Vision /><WorkshopStory videos={videos.filter(row => row.video)} /><WhatWeDo /><Faq /><ContactBanner /></>;
-  else if (path === '/services') content = <><Metadata title="Vehicle Services | Auto Hub" /><Title title="Vehicle Services" intro="Routine maintenance, fault diagnosis and repairs." /><ServiceCards services={services} /><WorkshopStory videos={videos.filter(row => row.video)} /><WhatWeDo /><Reviews entries={reviews} /><Faq /></>;
-  else if (['/gallery', '/image-gallery', '/projects'].includes(path)) content = <><Metadata title="Workshop Gallery | Auto Hub" /><Title title="Workshop Gallery" intro="Explore servicing, diagnostics and workshop equipment." /><Gallery projects={projects} categories={data.categories} /></>;
-  else if (path === '/contact') content = <><Metadata title="Book a Service | Auto Hub" /><Title title="Book a Service" intro="Request a workshop appointment for your vehicle." /><Booking services={services} /><Reviews entries={reviews} /></>;
-  else if (path === '/faqs') content = <><Metadata title="FAQs | Auto Hub" /><Title title="Frequently Asked Questions" /><Faq /><ContactBanner /></>;
-  else if (path === '/blog') content = <><Metadata title="Vehicle Care Guides | Auto Hub" /><Title title="Vehicle Care Guides" /><Guides /></>;
-  else if (article) content = <><Metadata title={article.title + ' | Auto Hub'} description={article.summary} image={article.image} />
+  else if (path === '/about') content = <><Metadata title="About DYNAMIC AUTOLAB | Vehicle Service Station" /><Title title="About DYNAMIC AUTOLAB" /><AboutSection full serviceCount={services.length} /><Highlights {...stats} /><Timeline /><WorkshopTeam /><Technical /><Values /><Vision /><WorkshopStory videos={videos.filter(row => row.video)} /><WhatWeDo /><Faq /><ContactBanner /></>;
+  else if (path === '/services') content = <><Metadata title="Vehicle Services | DYNAMIC AUTOLAB" /><Title title="Vehicle Services" intro="Routine maintenance, fault diagnosis and repairs." /><ServiceCards services={services} /><WorkshopStory videos={videos.filter(row => row.video)} /><WhatWeDo /><Reviews entries={reviews} /><Faq /></>;
+  else if (['/gallery', '/image-gallery', '/projects'].includes(path)) content = <><Metadata title="Workshop Gallery | DYNAMIC AUTOLAB" /><Title title="Workshop Gallery" intro="Explore servicing, diagnostics and workshop equipment." /><Gallery projects={projects} categories={data.categories} /></>;
+  else if (path === '/contact') content = <><Metadata title="Book a Service | DYNAMIC AUTOLAB" /><Title title="Book a Service" intro="Request a workshop appointment for your vehicle." /><Booking services={services} /><Reviews entries={reviews} /></>;
+  else if (path === '/faqs') content = <><Metadata title="FAQs | DYNAMIC AUTOLAB" /><Title title="Frequently Asked Questions" /><Faq /><ContactBanner /></>;
+  else if (path === '/blog') content = <><Metadata title="Vehicle Care Guides | DYNAMIC AUTOLAB" /><Title title="Vehicle Care Guides" /><Guides /></>;
+  else if (article) content = <><Metadata title={article.title + ' | DYNAMIC AUTOLAB'} description={article.summary} image={article.image} />
     <Title title={article.title} intro={article.summary} /><section className="section-pad"><div className="container article-body">
       <img className="about-photo gallery-cover" src={article.image} alt="" /><p className="section-copy mt-4">{article.body}</p><a href="/blog">All guides →</a>
     </div></section></>;
-  else if (path === '/video-gallery') content = <><Metadata title="Workshop Tour | Auto Hub" /><Title title="Workshop Tour" /><WorkshopStory videos={videos.filter(row => row.video)} /></>;
-  else if (path === '/pricing') content = <><Metadata title="Service Estimates | Auto Hub" /><Title title="Service Estimates" /><Pricing /><ContactBanner /></>;
-  else if (['/team', '/team/details'].includes(path)) content = <><Metadata title="Workshop Team | Auto Hub" /><Title title="Workshop Team" /><WorkshopTeam /></>;
-  else if (path === '/testimonials') content = <><Metadata title="Customer Reviews | Auto Hub" /><Title title="Customer Reviews" /><Reviews entries={reviews} /></>;
+  else if (path === '/video-gallery') content = <><Metadata title="Workshop Tour | DYNAMIC AUTOLAB" /><Title title="Workshop Tour" /><WorkshopStory videos={videos.filter(row => row.video)} /></>;
+  else if (path === '/pricing') content = <><Metadata title="Service Estimates | DYNAMIC AUTOLAB" /><Title title="Service Estimates" /><Pricing /><ContactBanner /></>;
+  else if (['/team', '/team/details'].includes(path)) content = <><Metadata title="Workshop Team | DYNAMIC AUTOLAB" /><Title title="Workshop Team" /><WorkshopTeam /></>;
+  else if (path === '/testimonials') content = <><Metadata title="Customer Reviews | DYNAMIC AUTOLAB" /><Title title="Customer Reviews" /><Reviews entries={reviews} /></>;
   else if (service) content = <ServiceDetail service={service} services={services} />;
   else if (entry) content = <GalleryDetail project={entry} data={data} />;
   else if (connection !== 'connected' && (path.startsWith('/services/') || path.startsWith('/gallery/'))) {
     content = <div className="container section-pad"><h1>Details temporarily unavailable</h1><p>We’re reconnecting to load this page.</p><a href={path.startsWith('/services/') ? '/services' : '/gallery'}>Browse the list</a></div>;
   }
-  else content = <><title>Page not found | Auto Hub</title><div className="container section-pad"><h1>Page not found</h1><a href="/">Back to Home</a></div></>;
+  else content = <><title>Page not found | DYNAMIC AUTOLAB</title><div className="container section-pad"><h1>Page not found</h1><a href="/">Back to Home</a></div></>;
   return <PublicSettings.Provider value={data.site_settings}><Layout>{connection === 'unavailable' && <p className="site-connection-notice" role="status">Live updates are temporarily unavailable. You can still browse the site while we reconnect.</p>}{content}</Layout></PublicSettings.Provider>;
 }
 

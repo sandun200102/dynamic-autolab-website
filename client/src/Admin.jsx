@@ -2,7 +2,7 @@ import './admin.css';
 import { useEffect, useState } from 'react';
 import { resources, siteSettings, bookingStatuses } from '../../shared/resources.mjs';
 import { api } from './helpers.js';
-import { legacyContact } from './public-settings.js';
+import { businessName, legacyContact } from './public-settings.js';
 
 const tokenKey = 'auto-hub-admin-token';
 const groups = [
@@ -49,10 +49,10 @@ function Login() {
   }
 
   return <main className="admin-login">
-    <title>Admin Login | Auto Hub</title>
+    <title>Admin Login | DYNAMIC AUTOLAB</title>
     <meta name="robots" content="noindex" />
     <form onSubmit={signIn} className="card admin-login-card">
-      <a href="/" aria-label="Auto Hub homepage"><img src="/media/auto-hub.svg" width="56" alt="Auto Hub" /></a>
+      <a href="/" aria-label="DYNAMIC AUTOLAB homepage"><img src="/media/auto-hub.svg" width="56" alt="DYNAMIC AUTOLAB" /></a>
       <h1 className="h3 mt-4">Admin Login</h1>
       <label className="mt-3">Email<input name="email" type="email" className="form-control" autoComplete="username" required /></label>
       <label className="mt-3">Password<input name="password" type="password" className="form-control" autoComplete="current-password" required /></label>
@@ -204,7 +204,7 @@ function WebsiteSettings({ settings, token, onSave }) {
     <fieldset disabled={state.pending}>
       <div className="row g-3">
         {siteSettings.text.map(field => <label className="col-md-6" key={field}>{label(field)}
-          <input className="form-control" name={field} defaultValue={(settings || legacyContact)[field] || ''}
+          <input className="form-control" name={field} defaultValue={field === 'business_name' ? businessName(settings) : (settings || legacyContact)[field] || ''}
             type={field === 'email' ? 'email' : ['facebook', 'instagram', 'tiktok', 'youtube', 'whatsapp'].includes(field) ? 'url' : 'text'}
             maxLength={siteSettings.textLimits[field]} />
         </label>)}
@@ -310,7 +310,7 @@ function Dashboard({ token, table, path }) {
   const record = editingId ? data?.[table]?.find(row => row.id === editingId) : emptyForm;
   const heading = table ? sectionLabel(table) : 'Website overview';
   const activeGroup = groups.find(group => group.modules.some(module => module.key === table));
-  const business = data?.site_settings?.business_name || 'Auto Hub';
+  const business = businessName(data?.site_settings);
   const stats = data ? [
     ['inquiries', 'New requests', data.inquiries.filter(row => !row.status || row.status === 'new').length],
     ['inquiries', 'Total bookings', data.inquiries.length],

@@ -113,7 +113,7 @@ export function Values() {
       <span className="values-stamp" aria-hidden="true">
         <svg viewBox="0 0 120 120" className="values-stamp-text">
           <defs><path id="values-stamp-circle" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" /></defs>
-          <text><textPath href="#values-stamp-circle" textLength="262">AUTO HUB • VEHICLE CARE • AUTO HUB • VEHICLE CARE • </textPath></text>
+          <text><textPath href="#values-stamp-circle" textLength="262">DYNAMIC AUTOLAB • VEHICLE CARE • DYNAMIC AUTOLAB • VEHICLE CARE • </textPath></text>
         </svg>
         <span>↗</span>
       </span>
@@ -192,7 +192,7 @@ export function Vision() {
 
 export function ContactBanner() {
   return <section className="section-pad workshop-cta" style={{ '--banner': `url(${exterior})` }}><div className="container" data-reveal>
-    <div><div className="eyebrow">Contact Auto Hub</div><h2 className="display-heading">Need a service or help with a fault?</h2><p>Tell us what you’ve noticed and request a workshop visit.</p></div>
+    <div><div className="eyebrow">Contact DYNAMIC AUTOLAB</div><h2 className="display-heading">Need a service or help with a fault?</h2><p>Tell us what you’ve noticed and request a workshop visit.</p></div>
     <a href="/contact" className="auto-button">Request a Service ↗</a>
   </div></section>;
 }
